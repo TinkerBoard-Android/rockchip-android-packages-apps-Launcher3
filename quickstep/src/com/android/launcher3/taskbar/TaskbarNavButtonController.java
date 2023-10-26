@@ -54,6 +54,8 @@ import java.io.PrintWriter;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 
+import android.os.SystemClock;
+
 /**
  * Controller for 3 button mode in the taskbar.
  * Handles all the functionality of the various buttons, making/routing the right calls into
@@ -108,6 +110,8 @@ public class TaskbarNavButtonController implements TaskbarControllers.LoggableTa
     @Nullable private StatsLogManager mStatsLogManager;
 
     private final Runnable mResetLongPress = this::resetScreenUnpin;
+
+    private long lastClickTime;
 
     public TaskbarNavButtonController(TouchInteractionService service,
             SystemUiProxy systemUiProxy, Handler handler) {
@@ -271,12 +275,16 @@ public class TaskbarNavButtonController implements TaskbarControllers.LoggableTa
     }
 
     private void navigateToOverview() {
-        if (mScreenPinned) {
-            return;
-        }
-        TestLogging.recordEvent(TestProtocol.SEQUENCE_MAIN, "onOverviewToggle");
-        TaskUtils.closeSystemWindowsAsync(CLOSE_SYSTEM_WINDOWS_REASON_RECENTS);
-        mService.getOverviewCommandHelper().addCommand(OverviewCommandHelper.TYPE_TOGGLE);
+        long currentClickTime = SystemClock.uptimeMillis();
+        if (currentClickTime - lastClickTime > 500){
+           lastClickTime = currentClickTime;
+           if (mScreenPinned) {
+               return;
+           }
+           TestLogging.recordEvent(TestProtocol.SEQUENCE_MAIN, "onOverviewToggle");
+           TaskUtils.closeSystemWindowsAsync(CLOSE_SYSTEM_WINDOWS_REASON_RECENTS);
+           mService.getOverviewCommandHelper().addCommand(OverviewCommandHelper.TYPE_TOGGLE);
+       }
     }
 
     private void executeBack() {
