@@ -249,7 +249,7 @@ public class DeviceProfile {
             isTablet = false;
         }
         else {
-            isTablet = info.isTablet(windowBounds);
+            isTablet = false;
         }
         isPhone = !isTablet;
         isTwoPanels = isTablet && useTwoPanels;
