@@ -39,7 +39,9 @@ import android.content.res.TypedArray;
 import android.graphics.Point;
 import android.graphics.PointF;
 import android.graphics.Rect;
+import android.os.SystemProperties;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.util.SparseArray;
 import android.view.Surface;
 
@@ -326,7 +328,16 @@ public class DeviceProfile {
         mIsScalableGrid = inv.isScalable && !isVerticalBarLayout() && !isMultiWindowMode;
         // Determine device posture.
         mInfo = info;
-        isTablet = info.isTablet(windowBounds);
+
+        //full screen
+        if (SystemProperties.getBoolean("persist.fullscreen.enable", false)) {
+            Log.w("DeviceProfile", "DeviceProfile: set isTablet to false");
+            isTablet = false;
+        }
+        else {
+            isTablet = info.isTablet(windowBounds);
+        }
+
         isPhone = !isTablet;
         isTwoPanels = isTablet && isMultiDisplay;
         isTaskbarPresent = isTablet && ApiWrapper.TASKBAR_DRAWN_IN_PROCESS;
