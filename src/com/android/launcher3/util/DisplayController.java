@@ -393,7 +393,8 @@ public class DisplayController implements ComponentCallbacks, SafeCloseable {
          * Returns {@code true} if the bounds represent a tablet.
          */
         public boolean isTablet(WindowBounds bounds) {
-            return smallestSizeDp(bounds) >= MIN_TABLET_WIDTH;
+            //return smallestSizeDp(bounds) >= MIN_TABLET_WIDTH;
+            return false;
         }
 
         /**
