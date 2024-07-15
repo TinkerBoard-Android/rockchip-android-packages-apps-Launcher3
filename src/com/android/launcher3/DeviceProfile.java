@@ -326,7 +326,13 @@ public class DeviceProfile {
         mIsScalableGrid = inv.isScalable && !isVerticalBarLayout() && !isMultiWindowMode;
         // Determine device posture.
         mInfo = info;
-        isTablet = info.isTablet(windowBounds);
+        //----------------------rk code---------------------------
+        if (Utilities.isEbookProduct()) {
+            isTablet = false;
+        } else {
+            isTablet = info.isTablet(windowBounds);
+        }
+        //--------------------------------------------------------
         isPhone = !isTablet;
         isTwoPanels = isTablet && isMultiDisplay;
         isTaskbarPresent = isTablet && ApiWrapper.TASKBAR_DRAWN_IN_PROCESS;

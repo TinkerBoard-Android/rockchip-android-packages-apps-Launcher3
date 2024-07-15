@@ -815,4 +815,10 @@ public final class Utilities {
                 // No-Op
         }
     }
+
+    //----------------------rk code---------------------------
+    public static boolean isEbookProduct() {
+        return "true".equals(getSystemProperty("ro.rk.ebook_settings","false"));
+    }
+    //--------------------------------------------------------
 }
