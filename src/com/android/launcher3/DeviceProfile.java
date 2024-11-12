@@ -244,7 +244,7 @@ public class DeviceProfile {
 
         mInfo = info;
         //full screen
-        if (SystemProperties.getBoolean("persist.fullscreen.enable", false)) {
+        if (SystemProperties.getBoolean("persist.vendor.fullscreen.enable", false)) {
             Log.w("DeviceProfile", "DeviceProfile: set isTablet to false");
             isTablet = false;
         }
