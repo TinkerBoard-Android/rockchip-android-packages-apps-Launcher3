@@ -16,6 +16,7 @@
 
 package com.android.launcher3.config;
 
+import android.os.Build;
 import android.content.Context;
 
 import com.android.launcher3.BuildConfig;
@@ -52,7 +53,7 @@ public final class FeatureFlags {
      * Enable moving the QSB on the 0th screen of the workspace. This is not a configuration feature
      * and should be modified at a project level.
      */
-    public static final boolean QSB_ON_FIRST_SCREEN = true;
+    public static final boolean QSB_ON_FIRST_SCREEN = getQSBFlags();
 
     /**
      * Feature flag to handle define config changes dynamically instead of killing the process.
@@ -252,6 +253,13 @@ public final class FeatureFlags {
             }
             sDebugFlags.sort((f1, f2) -> f1.key.compareToIgnoreCase(f2.key));
         }
+    }
+
+    static boolean getQSBFlags() {
+        if (Build.MODEL.equals("RVMON7 CTRL PCB"))
+            return false;
+        else
+            return true;
     }
 
     static List<DebugFlag> getDebugFlags() {
