@@ -28,6 +28,11 @@ import com.android.launcher3.views.ActivityContext;
 
 import java.util.List;
 
+//-----rk modify start-----
+import android.util.Log;
+import android.view.InflateException;
+//-----rk modify end-----
+
 /** Initializes the search box and its interactions with All Apps. */
 public class AllAppsSearchUiDelegate {
 
@@ -71,7 +76,18 @@ public class AllAppsSearchUiDelegate {
 
     /** Inflate the search bar for All Apps. */
     public View inflateSearchBar() {
-        return getLayoutInflater().inflate(R.layout.search_container_all_apps, mAppsView, false);
+        //-----rk modify start-----
+        View searchBarView = null;
+        try {
+            searchBarView = getLayoutInflater().inflate(R.layout.search_container_all_apps, mAppsView, false);
+        } catch (InflateException e) {
+            Log.w(getClass().getSimpleName(), e.getMessage());
+            Log.i(getClass().getSimpleName(), "force used search_container_all_apps2");
+            searchBarView = getLayoutInflater().inflate(
+                    R.layout.search_container_all_apps2, mAppsView, false);
+        }
+        return searchBarView;
+        //-----rk modify end-----
     }
 
     /** Whether the search box is floating above the apps surface (inset by the IME). */
