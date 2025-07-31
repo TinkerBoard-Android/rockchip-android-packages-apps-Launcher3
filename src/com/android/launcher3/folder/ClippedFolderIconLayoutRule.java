@@ -7,6 +7,10 @@ public class ClippedFolderIconLayoutRule {
     public static final int MAX_NUM_ITEMS_IN_PREVIEW = 4;
     private static final int MIN_NUM_ITEMS_IN_PREVIEW = 2;
 
+    //---------rk code---------
+    private static final boolean SQUARE_IN_PREVIEW = MAX_NUM_ITEMS_IN_PREVIEW == 4;
+    //-------------------------
+
     private static final float MIN_SCALE = 0.44f;
     private static final float MAX_SCALE = 0.51f;
     // TODO: figure out exact radius for different icons
@@ -105,6 +109,11 @@ public class ClippedFolderIconLayoutRule {
 
     // b/392610664 TODO: Change positioning from circular geometry to square / grid-based.
     private void getPosition(int index, int curNumItems, float[] result) {
+        //---------rk code---------
+        if (curNumItems == 3 && SQUARE_IN_PREVIEW) {
+            curNumItems = 4;
+        }
+        //-------------------------
         // The case of two items is homomorphic to the case of one.
         curNumItems = Math.max(curNumItems, 2);
 
@@ -152,7 +161,9 @@ public class ClippedFolderIconLayoutRule {
     public float scaleForItem(int numItems) {
         // Scale is determined by the number of items in the preview.
         final float scale;
-        if (numItems <= 3 && !Flags.enableLauncherIconShapes()) {
+        //---------rk modify---------
+        if (numItems <= (SQUARE_IN_PREVIEW ? 2 : 3) && !Flags.enableLauncherIconShapes()) {
+        //---------------------------
             scale = MAX_SCALE;
         } else {
             scale = MIN_SCALE;
