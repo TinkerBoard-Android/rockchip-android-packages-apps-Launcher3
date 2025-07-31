@@ -162,7 +162,7 @@ public class ClippedFolderIconLayoutRule {
         // Scale is determined by the number of items in the preview.
         final float scale;
         //---------rk modify---------
-        if (numItems <= (SQUARE_IN_PREVIEW ? 2 : 3) && !Flags.enableLauncherIconShapes()) {
+        if (numItems <= (SQUARE_IN_PREVIEW ? 1 : 3) && !Flags.enableLauncherIconShapes()) {
         //---------------------------
             scale = MAX_SCALE;
         } else {
