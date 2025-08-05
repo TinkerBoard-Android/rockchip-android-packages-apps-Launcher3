@@ -55,16 +55,20 @@
             android:taskAffinity=""
             android:exported="true"
             android:enabled="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <action android:name="android.intent.action.SHOW_WORK_APPS" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.MONKEY"/>
-            </intent-filter>
-            <meta-data
-                android:name="com.android.launcher3.grid.control"
-                android:value="${packageName}.grid_control" />
-        </activity>
+            <!--rk-code
+            <action android:name="android.intent.action.ALL_APPS"/>
+            -->
+           <intent-filter>
+               <action android:name="android.intent.action.MAIN" />
+               <action android:name="android.intent.action.SHOW_WORK_APPS" />
+               <action android:name="android.intent.action.ALL_APPS"/>
+               <category android:name="android.intent.category.DEFAULT" />
+               <category android:name="android.intent.category.MONKEY"/>
+           </intent-filter>
+           <meta-data
+               android:name="com.android.launcher3.grid.control"
+               android:value="${packageName}.grid_control" />
+       </activity>
 
-    </application>
+   </application>
 </manifest>

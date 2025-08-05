@@ -23,6 +23,7 @@ import androidx.recyclerview.widget.RecyclerView.ViewHolder
 import com.android.launcher3.BubbleTextView
 import com.android.launcher3.allapps.BaseAllAppsAdapter
 import com.android.launcher3.config.FeatureFlags
+import com.android.launcher3.keyboard.FocusIndicatorHelper.SimpleFocusIndicatorHelper
 import com.android.launcher3.util.Executors.MAIN_EXECUTOR
 import com.android.launcher3.util.Executors.VIEW_PREINFLATION_EXECUTOR
 import com.android.launcher3.views.ActivityContext
@@ -55,12 +56,15 @@ class AllAppsRecyclerViewPool<T> : RecycledViewPool() {
         // adapter/inflator object as they are not thread-safe. Note that the adapter
         // just need to perform onCreateViewHolder(parent, VIEW_TYPE_ICON) so it doesn't need
         // data source information.
+        //---------rk-code----------
+        val focusIndicatorHelper = SimpleFocusIndicatorHelper(activeRv)
+        appsView.activeRecyclerView.setIndicatorHelper(focusIndicatorHelper)
         val adapter: RecyclerView.Adapter<BaseAllAppsAdapter.ViewHolder> =
-            object : BaseAllAppsAdapter<T>(context, context.appsView.layoutInflater, null, null) {
+            object : BaseAllAppsAdapter<T>(context, context.appsView.layoutInflater, null, null, focusIndicatorHelper) {
                 override fun setAppsPerRow(appsPerRow: Int) = Unit
                 override fun getLayoutManager(): RecyclerView.LayoutManager? = null
             }
-
+        //--------------------------
         // Inflate view holders on background thread, and added to view pool on main thread.
         future?.cancel(true)
         future =

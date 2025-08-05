@@ -48,6 +48,10 @@ import com.android.launcher3.logging.StatsLogManager;
 import com.android.launcher3.views.ActivityContext;
 
 import java.util.List;
+//---------rk-code----------
+import androidx.annotation.NonNull;
+import com.android.launcher3.keyboard.FocusIndicatorHelper;
+//--------------------------
 
 /**
  * A RecyclerView with custom fast scroll support for the all apps view.
@@ -63,6 +67,9 @@ public class AllAppsRecyclerView extends FastScrollRecyclerView {
 
     protected AlphabeticalAppsList<?> mApps;
 
+    //---------rk-code----------
+    private FocusIndicatorHelper indicatorHelper;
+    //--------------------------
     public AllAppsRecyclerView(Context context) {
         this(context, null);
     }
@@ -327,4 +334,19 @@ public class AllAppsRecyclerView extends FastScrollRecyclerView {
                 ? LAUNCHER_ALLAPPS_PERSONAL_SCROLLED_DOWN
                 : LAUNCHER_ALLAPPS_PERSONAL_SCROLLED_UP);
     }
+
+    //---------rk-code----------
+    @Override
+    protected void dispatchDraw(@NonNull Canvas canvas) {
+        super.dispatchDraw(canvas);
+        Log.d("Rk_cfw", "AllAppsRecyclerView dispatchDraw indicatorHelper = " + indicatorHelper);
+        if (indicatorHelper != null) {
+            indicatorHelper.draw(canvas);
+        }
+    }
+
+    public void setIndicatorHelper(FocusIndicatorHelper indicatorHelper) {
+        this.indicatorHelper = indicatorHelper;
+    }
+    //--------------------------
 }

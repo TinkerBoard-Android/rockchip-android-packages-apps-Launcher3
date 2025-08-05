@@ -253,6 +253,12 @@ import java.util.Optional;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
+//---------rk-code----------
+import com.android.launcher3.InputModeManager.InputMode;
+import android.os.Handler;
+import com.android.launcher3.util.RemoteControlUtil;
+import com.android.quickstep.SystemUiProxy;
+//--------------------------
 
 /**
  * Default launcher application.
@@ -422,9 +428,16 @@ public class Launcher extends StatefulActivity<LauncherState>
     private BaseSearchConfig mBaseSearchConfig;
     private StartupLatencyLogger mStartupLatencyLogger;
     private CellPosMapper mCellPosMapper = CellPosMapper.DEFAULT;
-
+    
     private final CannedAnimationCoordinator mAnimationCoordinator =
             new CannedAnimationCoordinator(this);
+
+    //---------rk-code----------
+    private boolean mTouchInMove;
+    private final Handler mRKHandler = new Handler();
+    private final Runnable mCheckToFindFirstFocusViewRunnable = this::checkToFindLastFocusedView;
+    private View mFocusedView;
+    //--------------------------
 
     @Override
     @TargetApi(Build.VERSION_CODES.S)
@@ -1269,8 +1282,28 @@ public class Launcher extends StatefulActivity<LauncherState>
         }
 
         DragView.removeAllViews(this);
+        //---------rk-code----------
+        if (RemoteControlUtil.isSupportRemoteControl(getApplicationContext())) {
+            mRKHandler.postDelayed(mCheckToFindFirstFocusViewRunnable, 200);
+        }
+        //--------------------------
+
         TraceHelper.INSTANCE.endSection();
     }
+
+    //---------rk-code----------
+    private void checkToFindLastFocusedView() {
+        if (isTouchInProgress()) {
+            return;
+        }
+        if (isInState(NORMAL)) {
+            Log.d(TAG, "Last focused view: " + mFocusedView);
+            if (mFocusedView != null) {
+                mFocusedView.requestFocus();
+            }
+        }
+    }
+    //--------------------------
 
     @Override
     protected void onPause() {
@@ -1409,6 +1442,23 @@ public class Launcher extends StatefulActivity<LauncherState>
         favorite.applyFromWorkspaceItem(info);
         favorite.setOnClickListener(getItemOnClickListener());
         favorite.setOnFocusChangeListener(mFocusHandler);
+        //---------rk-code----------
+        // go to System UI
+        if (RemoteControlUtil.isSupportRemoteControl(getApplicationContext())) {
+            favorite.setOnKeyListener((view, keyCode, event) -> {
+                if ((view.getParent() != null) && (view.getParent().getParent()) instanceof Hotseat) {
+                    if (RemoteControlUtil.isSupportRemoteControl(getApplicationContext()) &&
+                            keyCode == KeyEvent.KEYCODE_PAGE_DOWN &&
+                            event.getAction() == KeyEvent.ACTION_DOWN) {
+                        SystemUiProxy.INSTANCE.get(getApplicationContext()).toggleNotificationPanel();
+                        return true;
+                    }
+                }
+                return false;
+            });
+        }
+        //--------------------------
+
         return favorite;
     }
 
@@ -1826,6 +1876,9 @@ public class Launcher extends StatefulActivity<LauncherState>
         LauncherAppState.getIDP(this).removeOnChangeListener(this);
 
         mOverlayManager.onActivityDestroyed(this);
+        //---------rk-code----------
+        mRKHandler.removeCallbacks(mCheckToFindFirstFocusViewRunnable);
+        //--------------------------
     }
 
     public LauncherAccessibilityDelegate getAccessibilityDelegate() {
@@ -2114,6 +2167,12 @@ public class Launcher extends StatefulActivity<LauncherState>
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
+        //---------rk-code----------
+        if (isTouchInProgress() || mTouchInMove) {
+            return true;
+        }
+        mFocusedView = getCurrentFocus();
+        //--------------------------
         TestLogging.recordKeyEvent(TestProtocol.SEQUENCE_MAIN, "Key event", event);
         return (event.getKeyCode() == KeyEvent.KEYCODE_HOME) || super.dispatchKeyEvent(event);
     }
@@ -2121,12 +2180,22 @@ public class Launcher extends StatefulActivity<LauncherState>
     @Override
     public boolean dispatchTouchEvent(MotionEvent ev) {
         switch (ev.getAction()) {
+            //---------rk-code----------
             case MotionEvent.ACTION_DOWN:
+                mFocusedView = null;
+                InputModeManager.getInstance().setInputMode(InputMode.TOUCH);
                 mTouchInProgress = true;
+                break;
+            case MotionEvent.ACTION_MOVE:
+                mTouchInProgress = true;
+                mTouchInMove = true;
                 break;
             case MotionEvent.ACTION_UP:
                 mLastTouchUpTime = SystemClock.uptimeMillis();
+                mTouchInMove = false;
+                InputModeManager.getInstance().setInputMode(InputMode.REMOTE);
                 // Follow through
+            //--------------------------
             case MotionEvent.ACTION_CANCEL:
                 mTouchInProgress = false;
                 break;
