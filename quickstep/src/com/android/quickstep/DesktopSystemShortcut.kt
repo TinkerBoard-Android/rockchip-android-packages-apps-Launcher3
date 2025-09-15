@@ -16,6 +16,9 @@
 
 package com.android.quickstep
 
+//----rk-code----
+import android.os.SystemProperties
+//---------------
 import android.view.View
 import com.android.internal.jank.Cuj
 import com.android.launcher3.AbstractFloatingViewHelper
@@ -75,6 +78,10 @@ class DesktopSystemShortcut(
                     val taskKey = taskContainer.task.key
                     val desktopModeCompatPolicy = DesktopModeCompatPolicy(context)
                     return when {
+                        //----rk-code----
+                        SystemProperties.getBoolean("ro.rk.pc_mode", false) -> null
+                        //---------------
+
                         !DesktopModeStatus.canEnterDesktopMode(context) -> null
 
                         desktopModeCompatPolicy.isTopActivityExemptFromDesktopWindowing(

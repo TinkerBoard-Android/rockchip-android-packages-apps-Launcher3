@@ -899,6 +899,10 @@ public class StatsLogManager implements ResourceBasedOverride {
         @UiEvent(doc = "Do row shift migration when upgrading to one grid")
         LAUNCHER_ROW_SHIFT_ONE_GRID_MIGRATION(2206),
 
+        //----rk-code----
+        LAUNCHER_NAVIGATION_MODE_DESKTOP(1799),
+        //---------------
+
         // ADD MORE
         ;
 

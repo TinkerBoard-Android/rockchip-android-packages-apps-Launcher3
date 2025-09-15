@@ -26,6 +26,9 @@ import static com.android.launcher3.util.DisplayController.CHANGE_NAVIGATION_MOD
 import static com.android.launcher3.util.DisplayController.CHANGE_ROTATION;
 import static com.android.launcher3.util.NavigationMode.NO_BUTTON;
 import static com.android.launcher3.util.NavigationMode.THREE_BUTTONS;
+//----rk-code----
+import static com.android.launcher3.util.NavigationMode.DESKTOP_BUTTONS;
+//---------------
 import static com.android.launcher3.util.SettingsCache.ONE_HANDED_ENABLED;
 import static com.android.launcher3.util.SettingsCache.ONE_HANDED_SWIPE_BOTTOM_TO_NOTIFICATION_ENABLED;
 import static com.android.systemui.shared.system.QuickStepContract.SYSUI_STATE_A11Y_BUTTON_CLICKABLE;
@@ -322,7 +325,10 @@ public class RecentsAnimationDeviceState implements DisplayInfoChangeListener, E
      * @return whether the current nav mode is button-based.
      */
     public boolean isButtonNavMode() {
-        return mMode == THREE_BUTTONS;
+        //return mMode == THREE_BUTTONS;
+        //----rk-code----
+        return mMode == THREE_BUTTONS || mMode == DESKTOP_BUTTONS;
+        //---------------
     }
 
     /**
