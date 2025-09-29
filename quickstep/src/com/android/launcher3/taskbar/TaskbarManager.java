@@ -66,6 +66,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.VisibleForTesting;
 
+//----rk-code----
+import android.os.SystemProperties;
+//---------------
 import com.android.launcher3.DeviceProfile;
 import com.android.launcher3.InvariantDeviceProfile;
 import com.android.launcher3.Launcher;
@@ -904,6 +907,11 @@ public class TaskbarManager implements DisplayDecorationListener {
     }
 
     private boolean isTaskbarEnabled(DeviceProfile deviceProfile) {
+        //----rk-code----
+        if(SystemProperties.getBoolean("ro.rk.pc_mode",false)){
+            return false;
+        }
+        //---------------
         return ENABLE_TASKBAR_NAVBAR_UNIFICATION || deviceProfile.isTaskbarPresent;
     }
 

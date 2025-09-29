@@ -19,7 +19,9 @@ package com.android.launcher3.util;
 import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_NAVIGATION_MODE_2_BUTTON;
 import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_NAVIGATION_MODE_3_BUTTON;
 import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_NAVIGATION_MODE_GESTURE_BUTTON;
-
+//----rk-code----
+import static com.android.launcher3.logging.StatsLogManager.LauncherEvent.LAUNCHER_NAVIGATION_MODE_DESKTOP;
+//---------------
 import com.android.launcher3.logging.StatsLogManager;
 
 /**
@@ -27,8 +29,12 @@ import com.android.launcher3.logging.StatsLogManager;
  */
 public enum NavigationMode {
     THREE_BUTTONS(false, 0, LAUNCHER_NAVIGATION_MODE_3_BUTTON),
-    TWO_BUTTONS(true, 1, LAUNCHER_NAVIGATION_MODE_2_BUTTON),
+    TWO_BUTTONS(false, 1, LAUNCHER_NAVIGATION_MODE_2_BUTTON),
+    //----rk-code----
+    DESKTOP_BUTTONS(false, 3, LAUNCHER_NAVIGATION_MODE_DESKTOP),
+    //---------------
     NO_BUTTON(true, 2, LAUNCHER_NAVIGATION_MODE_GESTURE_BUTTON);
+
 
     public final boolean hasGestures;
     public final int resValue;

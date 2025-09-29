@@ -34,6 +34,9 @@ import static com.android.launcher3.util.window.RefreshRateTracker.getSingleFram
 
 import android.animation.Animator.AnimatorListener;
 import android.animation.ValueAnimator;
+//----rk-code----
+import android.provider.Settings;
+//---------------
 import android.view.InputDevice;
 import android.view.MotionEvent;
 
@@ -451,7 +454,14 @@ public abstract class AbstractStateChangeTouchController
     }
 
     protected boolean shouldOpenAllApps(boolean isDragTowardPositive) {
+        //----rk-code----
+        boolean PCModeEnable= Settings.System.getInt(mLauncher.getApplicationContext().getContentResolver(),Settings.System.PC_MODE_ENABLED,0)==1;
+        if(PCModeEnable){
+            return false;
+        }
+        //---------------
         return (isDragTowardPositive && !mIsTrackpadReverseScroll)
                 || (!isDragTowardPositive && mIsTrackpadReverseScroll);
+
     }
 }

@@ -42,6 +42,9 @@ import android.os.Bundle;
 import android.os.IBinder;
 import android.os.Process;
 import android.os.UserHandle;
+//----rk-code----
+import android.provider.Settings;
+//---------------
 import android.util.Log;
 import android.view.Display;
 import android.view.LayoutInflater;
@@ -437,11 +440,26 @@ public interface ActivityContext extends SavedStateRegistryOwner {
         UserHandle user = item == null ? null : item.user;
         Bundle optsBundle = options.toBundle();
         // Prepare intent
+        //----rk-code----
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        boolean mPcmodeEnabled = Settings.System.getInt(asContext().getContentResolver(),Settings.System.PC_MODE_ENABLED,0)==1;
+        //---------------
         if (v != null) {
-            intent.setSourceBounds(Utilities.getViewBounds(v));
+            //intent.setSourceBounds(Utilities.getViewBounds(v));
+            //----rk-code----
+            if(!mPcmodeEnabled) {
+                intent.setSourceBounds(Utilities.getViewBounds(v));
+            }
+            //---------------
         }
         try {
+            //----rk-code----
+            if(mPcmodeEnabled) {
+                context.startActivity(intent);
+                return options.onEndCallback;
+            }
+            //---------------
+
             if (isShortcut) {
                 String id = ((WorkspaceItemInfo) item).getDeepShortcutId();
                 String packageName = intent.getPackage();

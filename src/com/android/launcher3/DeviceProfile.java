@@ -41,6 +41,9 @@ import android.content.res.TypedArray;
 import android.graphics.Point;
 import android.graphics.PointF;
 import android.graphics.Rect;
+//----rk-code----
+import android.os.SystemProperties;
+//---------------
 import android.util.DisplayMetrics;
 import android.util.SparseArray;
 import android.view.Surface;
@@ -417,13 +420,22 @@ public class DeviceProfile {
         mIsScalableGrid = inv.isScalable && !isVerticalBarLayout() && !isMultiWindowMode;
         // Determine device posture.
         mInfo = info;
-        isTablet = info.isTablet(windowBounds);
+        //isTablet = info.isTablet(windowBounds);
+        //----rk-code----
+        isTablet = SystemProperties.getBoolean("ro.rk.pc_mode",false) ? false:info.isTablet(windowBounds);
+        //---------------
         isPhone = !isTablet;
         isTwoPanels = isTablet && isMultiDisplay;
         boolean taskbarOrBubbleBarOnPhones = enableTinyTaskbar()
                 || (enableBubbleBar() && enableBubbleBarOnPhones());
         isTaskbarPresent = (isTablet || (taskbarOrBubbleBarOnPhones && isGestureMode))
                 && wmProxy.isTaskbarDrawnInProcess();
+
+        //----rk-code----
+        if(SystemProperties.getBoolean("ro.rk.pc_mode",false)){
+            isTaskbarPresent=false;
+        }
+        //---------------
 
         // Some more constants.
         context = getContext(context, info, inv.isFixedLandscape
