@@ -153,6 +153,14 @@ public abstract class BaseAllAppsAdapter<T extends Context & ActivityContext> ex
                 mActivityContext.getDeviceProfile().allAppsIconTextSizePx);
     }
 
+    //---------rk-code----------
+    public BaseAllAppsAdapter(T activityContext, LayoutInflater inflater,
+                              AlphabeticalAppsList<T> apps, SearchAdapterProvider<?> adapterProvider, OnFocusChangeListener focusListener) {
+        this(activityContext, inflater, apps, adapterProvider);
+        mIconFocusListener = focusListener;
+    }
+    //--------------------------
+
     /** Checks if the passed viewType represents all apps divider. */
     public static boolean isDividerViewType(int viewType) {
         return isViewType(viewType, VIEW_TYPE_MASK_DIVIDER);

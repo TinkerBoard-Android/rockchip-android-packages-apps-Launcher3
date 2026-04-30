@@ -338,6 +338,13 @@ public class DeviceProfile {
             isTablet = info.isTablet(windowBounds);
         }
 
+        //----------------------rk code---------------------------
+        if (Utilities.isEbookProduct()) {
+            isTablet = false;
+        } else {
+            isTablet = info.isTablet(windowBounds);
+        }
+        //--------------------------------------------------------
         isPhone = !isTablet;
         isTwoPanels = isTablet && isMultiDisplay;
         isTaskbarPresent = isTablet && ApiWrapper.TASKBAR_DRAWN_IN_PROCESS;

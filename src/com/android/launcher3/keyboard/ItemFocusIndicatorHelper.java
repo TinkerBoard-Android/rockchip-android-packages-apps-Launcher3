@@ -31,6 +31,10 @@ import android.view.View;
 
 import com.android.launcher3.config.FeatureFlags;
 import com.android.launcher3.util.Themes;
+//---------rk-code----------
+import com.android.launcher3.InputModeManager;
+import com.android.launcher3.util.RemoteControlUtil;
+//--------------------------
 
 /**
  * A helper class to draw background of a focused item.
@@ -139,9 +143,15 @@ public abstract class ItemFocusIndicatorHelper<T> implements AnimatorUpdateListe
         Rect newRect = getDrawRect();
         if (newRect != null) {
             mDirtyRect.set(newRect);
-            c.drawRoundRect((float) mDirtyRect.left, (float) mDirtyRect.top,
-                    (float) mDirtyRect.right, (float) mDirtyRect.bottom,
-                    mRadius, mRadius, mPaint);
+            //---------rk-code----------
+            // do not draw rect when in TOUCH MODE
+            if (!RemoteControlUtil.isSupportRemoteControl(mContainer.getContext())
+                    || InputModeManager.getInstance().getCurrentMode() == InputModeManager.InputMode.REMOTE) {
+                c.drawRoundRect((float) mDirtyRect.left, (float) mDirtyRect.top,
+                        (float) mDirtyRect.right, (float) mDirtyRect.bottom,
+                        mRadius, mRadius, mPaint);
+            }
+            //--------------------------
             mIsDirty = true;
         }
     }
