@@ -333,13 +333,7 @@ public class DeviceProfile {
         if (SystemProperties.getBoolean("persist.fullscreen.enable", false)) {
             Log.w("DeviceProfile", "DeviceProfile: set isTablet to false");
             isTablet = false;
-        }
-        else {
-            isTablet = info.isTablet(windowBounds);
-        }
-
-        //----------------------rk code---------------------------
-        if (Utilities.isEbookProduct()) {
+        } else if (Utilities.isEbookProduct()) {
             isTablet = false;
         } else {
             isTablet = info.isTablet(windowBounds);
